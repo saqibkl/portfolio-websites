@@ -1,6 +1,7 @@
 # Whitelist: only real site source is tracked
 /*
 !/.gitignore
+!/README.md
 !/*/
 /_*/
 /*/*
