@@ -1,0 +1,1 @@
+﻿export default function Ticker(){const words=['Your supermarket. Your choice.','UK ingredients & measurements','Less food in the bin','Fresh ideas, every week'];return <div className="ticker"><div>{[...words,...words].map((w,i)=><span key={i}><b>✳</b>{w}</span>)}</div></div>}

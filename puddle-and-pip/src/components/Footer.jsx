@@ -1,0 +1,1 @@
+export default function Footer(){return (<footer><a className="footer-home" href="#/">Back to the little adventures &rarr;</a><p>Little stories. Happy tummies. Big splashes.</p><div><a href="#/brand">Brand kit &rarr;</a><span>Design by Saqib Kamal</span><span>© <span>{new Date().getFullYear()}</span> Puddle and Pip</span></div></footer>);}

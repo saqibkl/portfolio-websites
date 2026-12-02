@@ -1,0 +1,1 @@
+export default function BrandCta(){return (<section className="final-cta"><span className="eyebrow">ONE TOWN. ONE CLUB.</span><h2>BACK TO<br />THE FOOTBALL.</h2><a className="button navy" href="#/">Visit the club ↗</a></section>);}

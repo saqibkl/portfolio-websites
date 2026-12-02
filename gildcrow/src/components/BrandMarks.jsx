@@ -1,0 +1,3 @@
+﻿
+export default function BrandMarks() { return (<> <section className="brand-section"><h2>01 / THE MARKS</h2><div className="brand-logos"><div className="logo-specimen"><img src="/assets/gildcrow_logo-primary_v03.svg" alt="Gildcrow primary logo" /></div><div className="logo-specimen"><img src="/assets/gildcrow_icon_v03.svg" alt="Gildcrow crow and playing card icon" /></div></div><div className="downloads"><a href="/assets/gildcrow_logo-primary_v03.svg" download>Download primary logo SVG ↗</a><a href="/assets/gildcrow_icon_v03.svg" download>Download icon SVG ↗</a></div><p>Use the original artwork on a clear, light background. Keep generous space around the mark. Preserve its proportions, colours, and solid shapes.</p></section> </>); }
+

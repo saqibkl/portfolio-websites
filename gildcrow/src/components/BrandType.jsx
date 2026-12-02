@@ -1,0 +1,3 @@
+﻿
+export default function BrandType() { return (<> <section className="brand-section"><h2>03 / THE TYPE</h2><div className="type-specimens"><div><small>BRICOLAGE GROTESQUE / 700, 800 / HEADINGS</small><h3>PLAY YOUR<br />BEST HAND.</h3><p>Uppercase. Confident. Full of character.<br />ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />0123456789</p></div><div><small>DM SANS / 400, 500, 600, 700 / BODY</small><p className="body-sample">Good cards deserve<br />great company.</p><p>A clean, easy voice for every detail.<br />ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p></div></div></section> </>); }
+

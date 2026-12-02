@@ -1,0 +1,42 @@
+﻿/* Final polish: retain the kitchen-table identity at every size. */
+h1,h2,h3{text-wrap:balance}button{min-height:44px}nav a{min-height:44px}.note-check{min-height:44px}.dish-slip,.dish-slip img,.day-meal img{min-width:0}.day-meal img{flex-shrink:0}.benefit-photo img{scale:1;max-height:none;height:100%;object-fit:cover}.benefit-photo:hover img{scale:1.03}.recipe .tag{max-width:calc(100% - 72px);text-align:left}.board-layout>*,.dinner-slips>*,.footer-top>*,.closing>*{min-width:0}.hero h1 .line{padding-bottom:.06em}.live-note p{min-height:3.2em}
+@media(max-width:1000px){
+ .board-layout{grid-template-columns:minmax(0,1fr)}
+ .shopping-note{rotate:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+ .shopping-note>span{flex-basis:100%}.shopping-note h3{margin:0}.shopping-note p{display:none}
+ .shopping-note .note-check{flex:1;min-width:140px}
+ .hero-intro{align-items:start}.hero-actions{flex-direction:column;align-items:start;gap:8px}
+ .kitchen-notes{gap:32px}.note-stats{gap:20px}.note-stats strong{font-size:52px}
+ .benefits,.planner,.faq,.swap-layout{gap:32px}
+ .benefit-copy h2{font-size:clamp(32px,4.5vw,44px)}
+ .week-card{padding:20px}.days{gap:4px}.day-meal{flex-wrap:wrap}
+ .closing{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:761px) and (max-width:900px){
+ .hero h1{font-size:56px}.slip-label strong{font-size:20px}
+ .kitchen-notes,.benefits,.planner,.faq,.swap-layout{grid-template-columns:minmax(0,1fr)}
+ .benefits{padding-block:40px}.benefit-photo{height:440px;max-height:70vh}
+ .benefit-copy{padding:0}.day-meal{flex-wrap:nowrap}.note-stats{justify-content:space-around}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step{padding:20px 16px}.step h3{font-size:24px}
+ .recipe-grid{gap:16px}.recipe{padding:8px 8px 0}.recipe h3{font-size:22px}.recipe-image{height:220px}
+ .section-heading{gap:24px}.section-heading>p{max-width:230px}
+}
+@media(max-width:760px){
+ header nav{top:100%;background:var(--paper);max-height:calc(100dvh - 80px);overflow-y:auto}
+ .hero h1{font-size:clamp(36px,9.6vw,64px);line-height:1.08}
+ .board-heading{align-items:start}.board-heading h2{font-size:26px}.board-stamp{width:64px;height:64px;font-size:11px}.board-stamp b{font-size:22px}
+ .shopping-note{display:block}.shopping-note h3{margin:12px 0}.shopping-note .underlink{margin-top:12px}
+ .dish-slip img{height:100%;min-height:190px}.slip-label strong{font-size:20px}
+ .benefits{padding-block:40px;gap:24px}.benefit-photo{height:360px;max-height:70vh}.benefit-copy{padding:0}
+ .benefit-copy h2,.planner h2,.pricing h2{font-size:36px}
+ .photo-label{font-size:24px;padding:16px}.recipe-image{height:min(360px,65vh)}
+ .days button{min-width:0;min-height:56px}.week-title{gap:12px}.day-meal img{width:96px;height:96px}
+ .note-stats{gap:12px}.note-stats strong{font-size:44px}.note-stats span{font-size:12px}
+ .faq{gap:24px}.closing h2{font-size:clamp(36px,10vw,48px)}
+ .toast{padding:12px 16px;gap:8px}.dialog h2{font-size:30px;overflow-wrap:break-word}
+}
+@media(prefers-reduced-motion:reduce){.benefit-photo:hover img{scale:1}[data-speed]{translate:none!important}}
+/* Keep card contents flush and the free-plan action legible. */
+.dish-slip{display:block}.price-grid .button.outline{background:transparent;color:var(--toast)}.price-grid .button.outline:hover{background:var(--toast);color:var(--paper)}
+@media(max-width:760px){.dish-slip{display:grid}}
+@media(min-width:1001px){.hero h1{font-size:clamp(48px,min(6.5vw,8vh),100px)}}

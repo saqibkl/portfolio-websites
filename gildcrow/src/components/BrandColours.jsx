@@ -1,0 +1,3 @@
+﻿
+export default function BrandColours() { return (<> <section className="brand-section"><h2>02 / THE COLOURS</h2><div className="swatches"><div className="swatch" style={{background: "#111111",color: "#FDF9F0"}}><strong>Crow Ink</strong><span>#111111</span></div><div className="swatch" style={{background: "#CB9B43"}}><strong>Gild Gold</strong><span>#CB9B43</span></div><div className="swatch" style={{background: "#A81723",color: "#FDF9F0"}}><strong>Card Red</strong><span>#A81723</span></div><div className="swatch" style={{background: "#FDF9F0"}}><strong>Parchment</strong><span>#FDF9F0</span></div></div></section> </>); }
+

@@ -1,0 +1,22 @@
+# Whitelist: only real site source is tracked
+/*
+!/.gitignore
+!/*/
+/_*/
+/*/*
+!/*/src/
+!/*/public/
+!/*/index.html
+!/*/package.json
+!/*/package-lock.json
+!/*/vite.config.*
+!/*/vercel.json
+!/*/netlify.toml
+!/*/.gitignore
+*.bak*
+src.bak*/
+node_modules/
+.DS_Store
+*.old
+*.disabled
+/*/public/**/*_chatgpt_*

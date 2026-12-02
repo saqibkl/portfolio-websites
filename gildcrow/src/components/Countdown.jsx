@@ -1,0 +1,2 @@
+﻿export default function Countdown(){ return <div className="launch"><div className="launch-label"><span>THE COUNTDOWN TO OUR NEXT CHAPTER</span><span>LAUNCH DATE TO BE ANNOUNCED</span></div><div className="countdown" aria-label="Launch timing not announced">{['DAYS','HOURS','MINUTES','SECONDS'].map(label=><div key={label}><strong>00</strong><small>{label}</small></div>)}</div><p className="micro">The clock starts when our launch date is confirmed. Join the preview list below.</p></div> }
+

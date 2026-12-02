@@ -1,0 +1,2 @@
+
+export default function BrandIntro() { return (<><section className="brand-intro section"><span className="eyebrow">THE KEELSTONE BRAND KIT / V02</span><h1>One foundation.<br />Four expressions.</h1><p>A connected identity for a life that keeps moving.<br />Steady at its core. Distinct in every direction.</p><a className="text-link" href="/assets/keelstone_logo-family_v02.svg" download>Download original logo family &#8599;</a></section></>); }
