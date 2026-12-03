@@ -1,7 +1,6 @@
 ﻿import React,{useState,useEffect,useRef} from 'react';
 import gsap from 'gsap';
 import ForestScene from './components/ForestScene';
-import Trail from './components/Trail';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {SplitText,NumberTicker,StackedScreens,GentleHover,PressedButton} from './components/ui/woodland';
 gsap.registerPlugin(ScrollTrigger);

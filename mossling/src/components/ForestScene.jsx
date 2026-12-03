@@ -18,8 +18,7 @@ export default function ForestScene(){
         .from(q('.friend-arrival'),{opacity:0,y:38,scale:.78,duration:.5,ease:'back.out(1.5)'},.1)
         .from(q('.woodland-tag'),{opacity:0,rotation:-24,y:-18,duration:.5,ease:'back.out(1.3)'},.2);
       const scroll={trigger:scene.closest('.hero'),start:'top top',end:'bottom top',scrub:1};
-      gsap.to(q('.scene-parallax, .friend-ground-shadow, .woodland-tag, .trail-origin'),{y:24,ease:'none',scrollTrigger:scroll});
-      gsap.to(q('.friend-parallax'),{y:24,ease:'none',scrollTrigger:{...scroll}});
+      gsap.to(q(".scene-parallax, .friend-ground-shadow, .woodland-tag, .trail-origin, .friend-parallax"),{y:24,ease:'none',scrollTrigger:scroll});
       const lean=gsap.quickTo(q('.friend-lean'), 'rotation',{duration:.55,ease:'power2.out'});
       const move=e=>{if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;const b=scene.getBoundingClientRect();lean(gsap.utils.clamp(-3,3,(e.clientX-b.left-b.width/2)/b.width*6));};
       const reset=()=>lean(0);
