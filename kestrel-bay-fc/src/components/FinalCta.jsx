@@ -1,1 +1,0 @@
-export default function FinalCta(){return (<section className="final-cta"><span className="eyebrow">YOUR TOWN IS CALLING.</span><h2>SEE YOU<br />AT THE BAY.</h2><a href="#tickets" className="button navy">Find your ticket <span>↗</span></a><span className="big-arrow" aria-hidden="true">↗</span></section>);}

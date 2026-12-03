@@ -1,1 +1,0 @@
-export default function BrandHero(){return (<section className="brand-hero"><span className="eyebrow">KESTREL BAY FC / BRAND KIT / 2026</span><h1>ONE BADGE.<br />ALL OF US.</h1><p>A coastal identity with a fearless heart. Our crest, colours and typography bring the Bay together, on the pitch and beyond it.</p></section>);}
