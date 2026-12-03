@@ -1,2 +1,0 @@
-
-export default function BrandTypography() { return (<><section className="section typography"><div><span className="eyebrow">03 / OUR TYPE</span><h2>Outfit.<br />Clear by nature.</h2><p>One type family, with room for expression. Bold headlines, regular body copy and simple, direct language.</p></div><div className="type-specimen"><strong>Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 / !?&</p><span>OUTFIT / REGULAR 400 &copy; MEDIUM 500 &copy; BOLD 700</span></div></section></>); }
