@@ -21,8 +21,8 @@ export function NumberTicker({value,pad=0,roman=false}) {
 export function ScrollVelocity(){
  const reduce=useReducedMotion(),{scrollY}=useScroll(),velocity=useVelocity(scrollY),speed=useSpring(velocity,{damping:35,stiffness:150}),ref=useRef(),offset=useRef(0),[paused,setPaused]=useState(false),hover=useRef(false);
  useAnimationFrame((_,delta)=>{if(reduce||paused||hover.current||!ref.current)return;const width=ref.current.scrollWidth/4;if(!width)return;offset.current=(offset.current+Math.min(delta,40)*(.025+Math.min(Math.abs(speed.get()),1500)*.00004))%width;ref.current.style.transform='translateX(-'+offset.current+'px)'});
- const words='PROTECT YOUR DECK.  ?  CLAIM YOUR TABLE.  ?  PLAY YOUR HAND.  ?  ';
- return <div className="marquee velocity-band" onPointerEnter={()=>hover.current=true} onPointerLeave={()=>hover.current=false}><span className="sr-only">{words}</span><div ref={ref} aria-hidden="true">{[0,1,2,3].map(i=><span key={i}>{words}</span>)}</div><button className="band-pause" aria-label="Pause text band" aria-pressed={paused} onClick={()=>setPaused(!paused)}>?</button></div>;
+ const words='PROTECT YOUR DECK.  ♦  CLAIM YOUR TABLE.  ♦  PLAY YOUR HAND.  ♦  ';
+ return <div className="marquee velocity-band" onPointerEnter={()=>hover.current=true} onPointerLeave={()=>hover.current=false}><span className="sr-only">{words}</span><div ref={ref} aria-hidden="true">{[0,1,2,3].map(i=><span key={i}>{words}</span>)}</div><button className="band-pause" aria-label="Pause text band" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?'▶':'❚❚'}</button></div>;
 }
 export function AnimatedList({children}){const reduce=useReducedMotion();return <div className="quest-track">{Children.map(children,(child,i)=><motion.div initial={reduce?false:{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.3,delay:i*.09}}>{child}</motion.div>)}</div>}
 export function StickyHeader({children}){const {scrollY}=useScroll(),reduce=useReducedMotion(),scale=useTransform(scrollY,[0,160],[1,.96]);return <motion.div className="sticky-header-inner" style={{scale:reduce?1:scale}}>{children}</motion.div>}

@@ -1,6 +1,6 @@
 import { ShuffleText, NumberTicker, ScrollVelocity } from './Alive';
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useSpring, useInView } from 'motion/react';
+import { useState } from 'react';
+import { motion, useReducedMotion, useSpring } from 'motion/react';
 
 export function CornerIndex({ value = 'A' }) {
   return <><span className="corner-index top" aria-hidden="true">{value}<img src="/assets/gildcrow_icon_v03.svg" alt="" /></span><span className="corner-index bottom" aria-hidden="true">{value}<img src="/assets/gildcrow_icon_v03.svg" alt="" /></span></>;
