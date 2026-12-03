@@ -22,7 +22,6 @@ useLayoutEffect(()=>{const ctx=gsap.context(()=>{if(matchMedia('(prefers-reduced
  gsap.to('.hero .scan-chip, .hero .shipping-label',{y:-10,duration:1.8,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.4})
  gsap.utils.toArray('section:not(.hero) h2').forEach(el=>gsap.from(el,{y:60,opacity:0,skewY:3,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}))
  gsap.utils.toArray('section:not(.hero) p, section:not(.hero) li').forEach(el=>gsap.from(el,{y:18,opacity:0,duration:.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}))
-
  gsap.fromTo('.dashboard-frame',{rotateX:22,scale:.9,y:60},{rotateX:0,scale:1,y:0,ease:'none',scrollTrigger:{trigger:'.product-stage',start:'top bottom',end:'center center',scrub:true}})
  gsap.to('.dash-scan',{top:'100%',duration:3.2,ease:'none',repeat:-1})
  gsap.timeline({repeat:-1}).to('.dash-cursor',{left:'46%',top:'24%',duration:1.2,ease:'power2.inOut'}).to('.dash-focus',{opacity:1,duration:.3}).to('.dash-cursor',{left:'72%',top:'58%',duration:1.4,ease:'power2.inOut',delay:.8}).to('.dash-focus',{opacity:0,duration:.3},'<').to('.dash-toast',{y:0,opacity:1,duration:.4,ease:'back.out(1.7)'}).to('.dash-toast',{y:20,opacity:0,duration:.3,delay:1.8}).to('.dash-cursor',{left:'20%',top:'40%',duration:1.2,ease:'power2.inOut'})
