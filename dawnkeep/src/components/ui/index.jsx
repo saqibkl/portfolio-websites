@@ -1,4 +1,4 @@
-﻿import React,{useLayoutEffect,useRef,useState} from 'react';
+﻿import React,{useLayoutEffect,useRef} from 'react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {motion,useReducedMotion} from 'motion/react';
