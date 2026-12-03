@@ -67,7 +67,7 @@ export default function Hero(){
       <div className="scanner-visual">
         <div className="hud-frame" aria-hidden="true"><i/><i/><i/><i/><div className="ticks ticks-top">{Array.from({length:41},(_,i)=><b key={i}/>)}</div><div className="ticks ticks-side">{Array.from({length:13},(_,i)=><b key={i}/>)}</div></div>
         <div className="scanner-word" aria-label="Obsidia">{'OBSIDIA'.split('').map((c,i)=><span key={i} aria-hidden="true">{c}</span>)}</div>
-        <picture><source media="(max-width:767px)" srcSet="/assets/hero-mobile.svg"/><img className="scanner-car" src="/assets/hero.jpg" alt="Electric vehicle with a precision polished finish in the dark Obsidia studio" fetchPriority="high" width="1024" height="572"/></picture>
+        <picture><source media="(max-width:767px)" srcSet="/assets/hero-mobile.svg"/><img className="scanner-car" src="/assets/hero.jpg" alt="Electric vehicle with a precision polished finish in the dark Obsidia studio" fetchpriority="high" width="1024" height="572"/></picture>
         <div className="scanner-readouts"><span>COATING <b>9H</b></span><span>THICKNESS <b><em data-thickness>2.4</em> µm</b></span><span>GLOSS <b>98 GU</b></span><span>PANEL TEMP <b>21.6 °C</b></span></div>
         <div className="scan-line" aria-hidden="true"/>
         <div className="surface-tag tag-paint" aria-hidden="true"><span>01 / PAINT</span><i/></div><div className="surface-tag tag-glass" aria-hidden="true"><span>02 / GLASS</span><i/></div><div className="surface-tag tag-wheels" aria-hidden="true"><span>03 / WHEELS</span><i/></div>
