@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect } from 'react'
-const useMotionEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
+const useMotionEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const EASE = 'expo.out'
 const START = 'top 85%'
@@ -77,22 +77,6 @@ export function useScrollMotion() {
       // Scroll progress bar.
       gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } })
 
-      // Review marquee: constant drift, speeds up with scroll velocity, pauses on hover/focus.
-      const track = document.querySelector('.track'), marquee = document.querySelector('.marquee')
-      let offset = 0, paused = false
-      const pause = () => { paused = true }, resume = () => { paused = false }
-      const drift = (t, dt) => {
-        const w = (track.scrollWidth + 16) / 2
-        if (paused || !w || !ScrollTrigger.isInViewport(marquee)) return
-        offset = (offset + Math.min(dt, 48) * (0.026 + Math.min(Math.abs(lenis.velocity), 35) * 0.006)) % w
-        gsap.set(track, { x: -offset })
-      }
-      if (track) {
-        gsap.ticker.add(drift)
-        ;['mouseenter', 'focusin'].forEach(e => marquee.addEventListener(e, pause))
-        ;['mouseleave', 'focusout'].forEach(e => marquee.addEventListener(e, resume))
-      }
-
       const anchor = e => {
         const a = e.target.closest('a[href^="#"]')
         if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
@@ -105,9 +89,8 @@ export function useScrollMotion() {
       document.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }))
 
       return () => {
-        gsap.ticker.remove(raf); gsap.ticker.remove(drift); lenis.destroy()
+        gsap.ticker.remove(raf); lenis.destroy()
         document.removeEventListener('click', anchor)
-        if (marquee) { ['mouseenter', 'focusin'].forEach(e => marquee.removeEventListener(e, pause)); ['mouseleave', 'focusout'].forEach(e => marquee.removeEventListener(e, resume)) }
       }
     })
     } catch (error) { mm.revert(); console.warn('Motion unavailable; showing static content.', error) }

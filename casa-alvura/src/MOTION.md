@@ -13,7 +13,6 @@ All motion lives in `src/useScrollMotion.js`; call `useScrollMotion()` once in `
 | `[data-speed]` images | scrub | CSS var `--py` from -24px to 24px (sign from data-speed) | scroll-linked |
 | `[data-count]` | top 85% | count 0 to value | 1.2s power3.out |
 | `.progress` | scrub | scaleX 0 to 1 over page | scroll-linked |
-| Review `.track` | ticker | constant drift, faster with scroll velocity, pauses on hover/focus | continuous |
 | Hover | hover | cards `translate: 0 -4px` 0.3s; tile img scale 1.03 0.4s; button arrow 4px 0.25s | |
 
 Hero is fully readable by about 0.75s.

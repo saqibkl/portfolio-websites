@@ -23,7 +23,6 @@ function StayQuestions() {
   return <section className="questions" id="questions"><div className="wrap questions-grid"><div className="rv"><p className="eyebrow">Good to know</p><h2>Make yourself<br />at home.</h2><p>A few answers before you settle in.</p></div><div className="question-list rv">{QUESTIONS.map(([question, answer], i) => <div className={'question' + (open === i ? ' is-open' : '')} key={question}><h3><button id={'question-' + i} aria-expanded={open === i} aria-controls={'answer-' + i} onClick={() => setOpen(open === i ? null : i)}>{question}<span aria-hidden="true">+</span></button></h3><div id={'answer-' + i} role="region" aria-labelledby={'question-' + i} className="answer" inert={open !== i ? '' : undefined}><div><p>{answer}</p></div></div></div>)}</div></div></section>
 }
 
-
 function RoomDialog({ room, onClose }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -38,8 +37,6 @@ function RoomDialog({ room, onClose }) {
     {room && <><button className="dialog-close" onClick={onClose} aria-label="Close room details">×</button><img src={'/img/' + room[0]} alt={room[4]} /><div className="dialog-copy"><p className="eyebrow">Your room in Sintra</p><h2 id="room-title">{room[1]}</h2><p>{room[2]}</p><p className="dialog-price">From €{room[3]} a night · Breakfast included</p><a className="btn" href="mailto:ola@casaalvura.pt?subject=Room%20enquiry">Enquire about this room →</a></div></>}
   </dialog>
 }
-
-const delay = () => ({})
 
 export default function App() {
   useScrollMotion()
@@ -80,7 +77,7 @@ export default function App() {
           <p className="lead rv">Tiled floors, tall shutters and linen beds. Some look over the garden, some over the Moorish castle.</p>
           <div className="grid">
             {ROOMS.map(([src, h, p, price, alt], i) => (
-              <article key={h} className="card rv" style={delay(i, 90)}>
+              <article key={h} className="card rv">
                 <div className="ph arch-reveal"><span className="room-index">0{i + 1} / THE ROOMS</span><img src={'/img/' + src} alt={alt} loading="lazy" /></div>
                 <div className="body"><div className="room-meta"><h3>{h}</h3><p className="price">From €{price} / night</p></div><p>{p}</p><button className="room-link" onClick={() => setSelectedRoom(ROOMS[i])} aria-label={"Explore " + h}>Explore room <span aria-hidden="true">→</span></button></div>
               </article>
@@ -120,7 +117,7 @@ export default function App() {
           <p className="eyebrow rv">The small things</p>
           <h2 className="rv">The same hand on every detail.</h2>
           <div className="bento">
-            {DETAILS.map(([src, alt], i) => <figure key={src} className={'tile rv' + (i ? '' : ' big')} style={delay(i, 100)}><div className="detail-photo"><img data-speed={i % 2 ? 0.04 : -0.04} src={'/img/' + src} alt={alt} loading="lazy" /></div><figcaption><span>0{i + 1}</span>{['A warm welcome', 'Rest comes naturally', 'Made for slow rituals', 'A little piece of the house'][i]}</figcaption></figure>)}
+            {DETAILS.map(([src, alt], i) => <figure key={src} className={'tile rv' + (i ? '' : ' big')}><div className="detail-photo"><img data-speed={i % 2 ? 0.04 : -0.04} src={'/img/' + src} alt={alt} loading="lazy" /></div><figcaption><span>0{i + 1}</span>{['A warm welcome', 'Rest comes naturally', 'Made for slow rituals', 'A little piece of the house'][i]}</figcaption></figure>)}
           </div>
         </div></section>
 
@@ -129,7 +126,7 @@ export default function App() {
           <h2 className="rv">Everything is a short walk away.</h2>
           <div className="town-photo rv"><img src="/img/street.jpg" alt="A cobbled lane in the old town of Sintra" loading="lazy" /></div>
           <div className="grid">
-            {TOWN.map(([m, t], i) => <div key={t} className="tile rv" style={delay(i, 80)}><b><CountUp to={m} /> min</b>{t}</div>)}
+            {TOWN.map(([m, t], i) => <div key={t} className="tile rv"><b><CountUp to={m} /> min</b>{t}</div>)}
           </div>
         </div></section>
 
@@ -163,7 +160,7 @@ export default function App() {
           <p className="footer-note">A family home.<br />A Sintra state of mind.</p>
           <nav><a href="#rooms">Rooms</a><a href="#story">The house</a><a href="#breakfast">Breakfast</a><a href="#location">Find us</a></nav>
         </div>
-        <div className="bottom"><span>Rua Consiglieri Pedroso, Sintra, Portugal · <a href="mailto:ola@casaalvura.pt">ola@casaalvura.pt</a></span><span>Design by Saqib Kamal <a className="brand-link" href="/brand-kit.html">Brand kit ?</a></span></div>
+        <div className="bottom"><span>Rua Consiglieri Pedroso, Sintra, Portugal · <a href="mailto:ola@casaalvura.pt">ola@casaalvura.pt</a></span><span>Design by Saqib Kamal <a className="brand-link" href="/brand-kit.html">Brand kit <span aria-hidden="true">↗</span></a></span></div>
       </div></footer>
     </>
   )
@@ -197,7 +194,7 @@ const QUESTIONS = [
 function BeforeArrival() {
  const [packed,setPacked]=useState([])
  return <section className="arrival" id="arrival"><div className="wrap arrival-grid">
- <div className="rv"><p className="eyebrow">Before you arrive</p><h2>A little preparation.<br />A slower kind of stay.</h2><p className="lead">Sintra rewards a little wandering. Pack for the hills, leave room for a pastry, and let the day unfold.</p><a className="arrival-link" href="mailto:ola@casaalvura.pt">Ask the family a question ?</a></div>
+ <div className="rv"><p className="eyebrow">Before you arrive</p><h2>A little preparation.<br />A slower kind of stay.</h2><p className="lead">Sintra rewards a little wandering. Pack for the hills, leave room for a pastry, and let the day unfold.</p><a className="arrival-link" href="mailto:ola@casaalvura.pt">Ask the family a question <span aria-hidden="true">→</span></a></div>
  <div className="packing rv"><div className="packing-heading"><h3>Your hill-town checklist</h3><span aria-live="polite">{packed.length} / {PACKING.length} ready</span></div><div className="packing-meter" aria-hidden="true"><span style={{transform:'scaleX('+packed.length/PACKING.length+')'}} /></div>
  {PACKING.map((item,i)=><label key={item} className={'packing-item'+(packed.includes(i)?' checked':'')}><input type="checkbox" checked={packed.includes(i)} onChange={()=>setPacked(current=>current.includes(i)?current.filter(n=>n!==i):[...current,i])}/><span>{item}</span></label>)}
  <p className="packing-note">{packed.length===PACKING.length?'All set. The hills are waiting.':'Tap each item as you pack. A small ritual before the journey.'}</p></div></div></section>
