@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 const img = (n) => `/img/${n}.webp`;
 const PHONE = '+27 61 648 8060'; // confirm with Marc (live site shows +27 64 520 7469)
+const TEL = `tel:${PHONE.replace(/\s/g, '')}`;
+const WA = 'https://wa.me/27616488060';
 
 const Arrow = ({ up }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -82,7 +84,7 @@ export default function App() {
               {['Services', 'Industries', 'Field Notes', 'About', 'Contact'].map((l) => <a key={l} href={`#${l.toLowerCase().replace(' ', '-')}`}>{l}</a>)}
             </nav>
             <div className="nav__right">
-              <a className="nav__phone" href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a>
+              <a className="nav__phone" href={TEL}>{PHONE}</a>
               <Btn tone="white">Request a quote</Btn>
             </div>
           </header>
@@ -212,7 +214,7 @@ export default function App() {
           <img className="el el--bl big" src="/brand/el04.svg" alt="" />
           <img className="el el--tr big" src="/brand/el05.svg" alt="" />
           <h2 className="t2 white center">Spray window closing?<br />Get a drone on your block this week.</h2>
-          <div className="cta__btns"><Btn>Request a quote</Btn><Btn tone="white" href="https://wa.me/27616488060">WhatsApp us</Btn></div>
+          <div className="cta__btns"><Btn>Request a quote</Btn><Btn tone="white" href={WA}>WhatsApp us</Btn></div>
         </div>
       </section>
 
@@ -240,9 +242,9 @@ export default function App() {
           <h2 className="t1 green">Tell us what is happening on your land.</h2>
           <p className="t3 muted">A few details and we come back with a plan and a price within one business day.</p>
           <dl>
-            <dt>Call</dt><dd><a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a></dd>
+            <dt>Call</dt><dd><a href={TEL}>{PHONE}</a></dd>
             <dt>Email</dt><dd><a href="mailto:info@stratanova.co.za">info@stratanova.co.za</a></dd>
-            <dt>WhatsApp</dt><dd><a href="https://wa.me/27616488060">Message us any time</a></dd>
+            <dt>WhatsApp</dt><dd><a href={WA}>Message us any time</a></dd>
           </dl>
         </div>
         <form className="form" data-reveal="up" onSubmit={(e) => e.preventDefault()}>
@@ -273,8 +275,12 @@ export default function App() {
           <div className="footer__top">
             <div><h2 className="t2 white">A new layer<br />of perspective.</h2><Btn>Request a quote</Btn></div>
             <div className="footer__cols">
-              {[['Services', ['Aerial Application', 'Thermal Inspections', 'LiDAR & RGB Surveying', 'Mapping & 3D Models', 'Drone Media']], ['Company', ['Industries', 'Field Notes', 'About', 'Contact']], ['Contact', [PHONE, 'info@stratanova.co.za', 'WhatsApp', 'Mbombela, Lowveld']]].map(([h, items]) => (
-                <div key={h}><b className="gold">{h}</b>{items.map((x) => <a key={x} href="#">{x}</a>)}</div>
+              {[
+                ['Services', ['Aerial Application', 'Thermal Inspections', 'LiDAR & RGB Surveying', 'Mapping & 3D Models', 'Drone Media'].map((x) => [x, '#services'])],
+                ['Company', [['Industries', '#industries'], ['Field Notes', '#field-notes'], ['About', '#about'], ['Contact', '#contact']]],
+                ['Contact', [[PHONE, TEL], ['info@stratanova.co.za', 'mailto:info@stratanova.co.za'], ['WhatsApp', WA], ['Mbombela, Lowveld', '#contact']]],
+              ].map(([h, items]) => (
+                <div key={h}><b className="gold">{h}</b>{items.map(([x, href]) => <a key={x} href={href}>{x}</a>)}</div>
               ))}
             </div>
           </div>
@@ -285,8 +291,8 @@ export default function App() {
 
       {/* Mobile action bar */}
       <div className="mbar">
-        <a href={`tel:${PHONE.replace(/\s/g, '')}`}>Call</a>
-        <a href="https://wa.me/27616488060">WhatsApp</a>
+        <a href={TEL}>Call</a>
+        <a href={WA}>WhatsApp</a>
         <a className="on" href="#quote">Get a quote</a>
       </div>
     </>
