@@ -1,1 +1,0 @@
-export default function FinalCta() {return (<section className="final-cta"><span className="eyebrow">A BOOK. A SNACK. A WHOLE LOT OF WONDER.</span><h2>Ready, steady...<br /><span>splash!</span></h2><a className="button" href="#books">Find your little adventure <span aria-hidden="true">&rarr;</span></a><span className="end-star" aria-hidden="true">&#10035;</span></section>);}

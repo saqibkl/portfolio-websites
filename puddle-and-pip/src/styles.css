@@ -51,7 +51,7 @@ html,body{overflow-x:clip}.hero-grid>*,.play-grid>*,.final-grid>*,.club-card>*{m
 .playtime{overflow:clip}
 /* Saqib: less noise in playtime */
 .playtime .blue-sticker{display:none}
-.playtime .jump-game{border-top:0!important;padding-top:8px}
+.playtime .jump-game{border-top:0;padding-top:8px}
 .playtime a:focus:not(:focus-visible),.playtime button:focus:not(:focus-visible){outline:none}
 
 /* Saqib overlap review: give greeting and card captions clear space. */
@@ -67,9 +67,7 @@ html,body{overflow-x:clip}.hero-grid>*,.play-grid>*,.final-grid>*,.club-card>*{m
 .duck-steps svg{margin-left:0!important}
 @media(max-width:767px){
  .section>.cloud-parallax{width:65px}
- .duck-steps svg{margin-left:0!important;width:12px}
+ .duck-steps svg{width:12px}
 }
 .friends-grid{margin-bottom:0;row-gap:64px}
 .friends .container>.handwritten{position:static;display:block;clear:both;margin:64px auto 0;transform:none;max-width:100%}
-/* Contain reveal and pointer wobble inside the playtime chapter. */
-.playtime{overflow:clip}
