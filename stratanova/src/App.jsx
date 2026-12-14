@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const img = (n) => `/img/${n}.webp`;
 const PHONE = '+27 61 648 8060'; // confirm with Marc (live site shows +27 64 520 7469)
@@ -25,18 +25,58 @@ const Pill = ({ children, dark }) => (
   </span>
 );
 
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Counts "9.3 ha" up from 0, keeping the unit and decimals.
+function countUp(el) {
+  const [, num, unit] = el.dataset.count.match(/^([\d.]+)(.*)$/);
+  const end = parseFloat(num), dec = (num.split('.')[1] || '').length;
+  if (reduced()) return;
+  const t0 = performance.now();
+  const tick = (t) => {
+    const p = Math.min(1, (t - t0) / 1600), v = end * (1 - Math.pow(1 - p, 3));
+    el.textContent = v.toFixed(dec) + unit;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 // One observer for every [data-reveal] block; each section picks its own reveal style in CSS.
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]');
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), e.target.querySelectorAll('[data-count]').forEach(countUp), io.unobserve(e.target))),
       { threshold: 0, rootMargin: '0px 0px -12% 0px' } // ratio thresholds miss tall blocks on phones
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 }
+
+// Words light up one by one as the statement scrolls through the middle of the screen.
+function useWordFill(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    const words = [...el.querySelectorAll('span')];
+    if (reduced()) return words.forEach((w) => w.classList.add('lit'));
+    let raf = 0;
+    const run = () => {
+      const r = el.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('lit', i < n));
+      raf = 0;
+    };
+    const on = () => raf || (raf = requestAnimationFrame(run));
+    addEventListener('scroll', on, { passive: true }); run();
+    return () => removeEventListener('scroll', on);
+  }, [ref]);
+}
+
+const statement = 'StrataNova started inside a working permacrop farm in the Lowveld. The need for precise aerial information came first. The services followed. Today the same crew flies for forestry, mining, industry and infrastructure.';
+const ticker = ['Aerial Application', 'Thermal Inspections', 'LiDAR & RGB Surveying', 'Mapping & 3D Models', 'Drone Media', 'SACAA Licensed'];
+const stepPics = ['fn005-drone-spraying-orchard-canopy', 'service-spraying', 'service-mapping'];
 
 const services = [
   ['01', 'Aerial Application', 'Crop spraying, spreading and broadcasting, and dam sealing, flown at the volume your adviser specifies.', 'service-spraying'],
@@ -72,9 +112,24 @@ export default function App() {
   const [ind, setInd] = useState(0);
   const [svc, setSvc] = useState(0);
   const cur = industries[ind];
+  const fillRef = useRef(null);
+  useWordFill(fillRef);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const on = () => setStuck(scrollY > 760);
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
 
   return (
     <>
+      {/* STICKY NAV after the hero */}
+      <header className={`sticky ${stuck ? 'on' : ''}`} aria-hidden={!stuck}>
+        <a href="/"><img src="/brand/logo-white-gold.svg" alt="StrataNova" /></a>
+        <nav>{['Services', 'Industries', 'Field Notes', 'Contact'].map((l) => <a key={l} href={`#${l.toLowerCase().replace(' ', '-')}`}>{l}</a>)}</nav>
+        <Btn>Request a quote</Btn>
+      </header>
+
       {/* HERO */}
       <section className="hero">
         <div className="hero__card" style={{ backgroundImage: `url(${img('service-spraying')})` }}>
@@ -121,7 +176,7 @@ export default function App() {
         <Pill>Proof from real Lowveld jobs</Pill>
         <div className="proof__row">
           {[['9.3 ha', 'sprayed in one thrips treatment near Hazyview'], ['100 L', 'per hectare through a 10 m macadamia canopy'], ['12 min', 'thermal flight that found the faulty panels'], ['5', 'industries served from Mbombela']].map(([a, b]) => (
-            <div key={a}><span className="t1 green">{a}</span><p className="muted">{b}</p></div>
+            <div key={a}><span className="t1 green" data-count={a}>{a}</span><p className="muted">{b}</p></div>
           ))}
         </div>
       </section>
@@ -130,10 +185,10 @@ export default function App() {
       <section className="about wrap" id="about">
         <div className="about__top" data-reveal="up">
           <div><Pill>Who we are</Pill><h2 className="t1 green">Built in an orchard,<br />not a boardroom.</h2></div>
-          <div className="about__text">
-            <p className="t3 muted">StrataNova started inside a working permacrop farm in the Lowveld. The need for precise aerial information came first. The services followed. Today the same crew flies for forestry, mining, industry and infrastructure.</p>
-            <Btn tone="green" href="#about">Our story</Btn>
-          </div>
+        </div>
+        <div className="about__story">
+          <p className="statement t2" ref={fillRef}>{statement.split(' ').map((w, i) => <span key={i}>{w} </span>)}</p>
+          <Btn tone="green" href="#about">Our story</Btn>
         </div>
         <div className="about__photos" data-reveal="clip">
           <div className="ph ph--wide" style={{ backgroundImage: `url(${img('hero-poster')})` }}><img className="el el--bl" src="/brand/el02.svg" alt="" /></div>
@@ -141,6 +196,13 @@ export default function App() {
           <div className="chip"><span className="t2 green">SACAA</span><b className="green">licensed operator, every flight</b></div>
         </div>
       </section>
+
+      {/* TICKER */}
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker__track">
+          {[0, 1].map((k) => ticker.map((t) => <span key={k + t} className="t2"><img src="/brand/icon-full-color.svg" alt="" />{t}</span>))}
+        </div>
+      </div>
 
       {/* SERVICES */}
       <section className="services" id="services">
@@ -164,8 +226,9 @@ export default function App() {
 
       {/* HOW IT WORKS */}
       <section className="how wrap">
-        <div className="how__photo" data-reveal="left" style={{ backgroundImage: `url(${img('fn005-drone-spraying-orchard-canopy')})` }}>
-          <img className="el el--tr" src="/brand/el06.svg" alt="" />
+        <div className="how__photo" data-reveal="left">
+          {stepPics.map((p, i) => <div key={p} className={`how__pic ${step === i ? 'on' : ''}`} style={{ backgroundImage: `url(${img(p)})` }} />)}
+          <span className="how__count t1">0{step + 1}</span>
           <span className="sticker"><b className="t3 green">1 business day</b><span className="muted">to reply with a plan and a price</span></span>
         </div>
         <div className="how__steps" data-reveal="up">
@@ -284,7 +347,7 @@ export default function App() {
               ))}
             </div>
           </div>
-          <img className="footer__logo" data-reveal="up" src="/brand/logo-white-gold.svg" alt="StrataNova" />
+          <div className="footer__logo" data-reveal="clip"><img src="/brand/logo-white-gold.svg" alt="StrataNova" /></div>
           <div className="footer__bot"><span>© 2026 StrataNova. SACAA-licensed drone operator.</span><span>Privacy  ·  Terms</span></div>
         </div>
       </footer>
