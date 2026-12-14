@@ -204,6 +204,16 @@ export default function App() {
             <p className="body rise" style={{ '--d': '2.6s' }}>Leather gloves and sleeves, made not for function but for presence.</p>
             <a className="btn light rise" style={{ '--d': '2.8s' }} href="#shop">Shop the Opera Edit <i>+</i></a>
           </div>
+          <a className="hero-tag rise" style={{ '--d': '3s' }} href="#shop">
+            <span className="eyebrow">Nº 01 · The Callas</span>
+            <span>Opera gloves, Bordeaux</span>
+            <span className="eyebrow">€420 · Shop now</span>
+          </a>
+          <div className="hero-foot eyebrow rise" style={{ '--d': '3.1s' }}>
+            <span>Cut and sewn by hand in Paris</span>
+            <span>Complimentary returns</span>
+            <a href="#shop">Scroll to shop ↓</a>
+          </div>
         </section>
 
         <Shop onAdd={add} />
